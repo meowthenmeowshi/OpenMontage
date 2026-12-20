@@ -10,6 +10,27 @@ Use this Layer 2 skill when an animation or cinematic project needs a real, cont
 4. Use either the `animation` or `cinematic` pipeline. A 3D world is a reusable production capability, not a separate pipeline.
 5. Lock a fidelity tier. `blockout` is only for semantic layout and camera iteration. Hero/reference-led output requires `production`, licensed catalogs for repeated assets, Atlas/fal for unique assets when useful, and `blender_world` for scene assembly/rendering.
 
+## Blender skill routing (`3d_world_rendering`)
+
+When the production route uses `blender_world`, read `.agents/skills/blender-core/SKILL.md` first; it is the router. Then load only the specialist for the step in hand:
+
+| Step | Layer 3 skill | Use it for |
+|---|---|---|
+| Scene hygiene | `blender-scene-setup` | Units, naming, collections, origins, linked libraries before assembly |
+| Terrain and scatter | `blender-environment-kits`, `blender-geometry-nodes` | Heightmap/noise terrain, slope/height scatter, biome masks, procedural instancing |
+| Materials | `blender-pbr-materials` | Principled BSDF maps, color spaces, wear/grime, tileable ground surfaces |
+| Light and atmosphere | `blender-lighting-lookdev`, `blender-weather-fx` | HDRI/sun setup, time of day, volumetric fog, rain/snow, wet surfaces |
+| Camera | `blender-camera-framing` | Fly-through framing, safe areas, title-safe final hold, clipping |
+| Render | `blender-rendering`, `blender-compositing` | EEVEE/Cycles settings, color management, PNG sequences, bloom/exposure finish |
+| Review | `blender-asset-qa` | Floating parts, z-fighting, flipped normals, missing textures before the assets review gate |
+| Heavy scenes | `blender-game-optimization`, `blender-pipeline-automation` | Triangle/draw-call budgets, LODs, batch conversion of incoming GLB/FBX assets |
+
+Hero assets that need more than placement (sculpting, retopology, baking, rigging, animation, cloth, hair) use the matching `blender-*` specialist listed in `blender-core`.
+
+**Version caveat:** these skills are written for Blender 5.2 LTS / 5.3, while `blender_world` currently targets Blender 4.5 LTS. Run `blender_world` with `operation="doctor"` to confirm the runtime version, and check any API the skill uses against it (see `blender-core/references/api-changes-5x.md`). Do not rely on 5.x-only features (for example native Gaussian splat editing) on a 4.5 runtime.
+
+Record every Blender skill read in the asset metadata `layer3_skills_read` list.
+
 ## Artifact mapping
 
 | Stage | Contract |

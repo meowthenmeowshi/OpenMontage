@@ -156,3 +156,11 @@ def test_fal_success_downloads_glb_and_provenance(monkeypatch, tmp_path):
     provenance = json.loads(output.with_suffix(".provenance.json").read_text(encoding="utf-8"))
     assert provenance["request_id"] == "req-1"
     assert provenance["provider"] == "fal"
+
+
+def test_blender_world_routes_to_installed_blender_skills():
+    repo_root = Path(__file__).resolve().parents[2]
+    blender_skills = [name for name in BlenderWorld.agent_skills if name.startswith("blender-")]
+    assert "blender-core" in blender_skills
+    for name in blender_skills:
+        assert (repo_root / ".agents" / "skills" / name / "SKILL.md").is_file(), name

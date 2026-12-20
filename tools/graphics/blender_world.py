@@ -68,6 +68,13 @@ class BlenderWorld(BaseTool):
     agent_skills = [
         "3d-asset-generation", "threejs-world-generation", "threejs-loaders", "threejs-materials",
         "threejs-textures", "threejs-lighting", "threejs-postprocessing",
+        # Blender specialists (EL4CTEO/blender-skills, written for Blender 5.2/5.3;
+        # check APIs against the 4.5 LTS runtime this tool drives).
+        "blender-core", "blender-scene-setup", "blender-environment-kits",
+        "blender-geometry-nodes", "blender-pbr-materials", "blender-lighting-lookdev",
+        "blender-weather-fx", "blender-camera-framing", "blender-rendering",
+        "blender-compositing", "blender-asset-qa", "blender-game-optimization",
+        "blender-pipeline-automation",
     ]
     capabilities = [
         "gltf_glb_scene_assembly", "procedural_terrain", "linked_asset_scatter",

@@ -62,7 +62,7 @@ Key capability families to look for in the output:
 | `3d_world_generation` | — | Local semantic terrain, procedural scattering, explicit landmarks, diagnostics, and HyperFrames/Three.js fly-through workspaces |
 | `3d_asset_acquisition` | — | Rights-safe local GLTF/GLB catalogs and provenance |
 | `3d_asset_generation` | — | Atlas/fal textured mesh generation and reconstruction for unique scene assets |
-| `3d_world_rendering` | — | Blender assembly and production rendering of detailed worlds |
+| `3d_world_rendering` | — | Blender assembly and production rendering of detailed worlds (Layer 3: `blender-*` skills, routed by `blender-core`) |
 | `graphics` | — | Local rendering tools |
 | `music_library` | — | Discovers user-provided local tracks |
 | `music_search` | — | Discovers royalty-free search/download providers |
@@ -115,7 +115,7 @@ Key capability families to look for in the output:
 | ManimCE Usage | `creative/manim-usage.md` | Scene composition, animation timing, color usage | `manimce-best-practices` |
 | Image Gen Usage | `creative/image-gen-usage.md` | Prompt consistency, hero reference, batch strategy | `flux-best-practices`, `bfl-api` |
 | Image Provider Usage | `creative/image-provider-usage.md` | Provider selection (FLUX/Grok/OpenAI/Recraft/stock), cost-quality tradeoffs | `flux-best-practices`, `bfl-api`, `grok-media` |
-| 3D World Generation | `creative/3d-world-generation.md` | Semantic world planning, asset sourcing/generation, Blender assembly, and fidelity review | `3d-asset-generation`, `threejs-world-generation` |
+| 3D World Generation | `creative/3d-world-generation.md` | Semantic world planning, asset sourcing/generation, Blender assembly, and fidelity review | `3d-asset-generation`, `threejs-world-generation`, `blender-core` (+ Blender specialists) |
 | B-Roll Planning | `creative/broll-planning.md` | Stock vs. generated decision, query construction, footage evaluation | — |
 | Stock Sourcing Usage | `creative/stock-sourcing-usage.md` | Pexels/Pixabay usage, parameters, licensing, integration | — |
 | Scene Detect Usage | `creative/scene-detect-usage.md` | Threshold tuning, algorithm selection, content presets | â€" |
@@ -348,6 +348,7 @@ Claude Code accesses them via symlinks in `.claude/skills/`.
 | **Animation (GSAP)** | `gsap` (router), `gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance`, `gsap-scrolltrigger`, `gsap-frameworks` | See each skill's `SKILL.md` |
 | **Character Animation** | `character-rigging`, `svg-character-animation`, `pose-library-design`, `canvas-procedural-animation`, `character-animation-qa` | Local OpenMontage skill |
 | **3D Assets** | `3d-asset-generation`, `atlas-cloud` | Local OpenMontage skill |
+| **Blender** | `blender-core` (router), `blender-scene-setup`, `blender-environment-kits`, `blender-geometry-nodes`, `blender-pbr-materials`, `blender-lighting-lookdev`, `blender-weather-fx`, `blender-camera-framing`, `blender-rendering`, `blender-compositing`, `blender-asset-qa`, `blender-game-optimization`, `blender-pipeline-automation`, plus modeling/rigging/animation specialists (`blender-hardsurface-modeling`, `blender-sculpting`, `blender-retopology-uv`, `blender-texture-baking`, `blender-character-rigging`, `blender-animation`, `blender-facial-shapekeys`, `blender-clothing`, `blender-hair-grooming`, `blender-simulation`, `blender-stylized-npr`, `blender-gaussian-splats`, `blender-video-editing`, `blender-export-pipelines`, `blender-addon-development`) | `EL4CTEO/blender-skills` (MIT) |
 | **Providers (video / image / TTS / music)** | `gemini-omni`, `minimax-h3`, `comfyui`, `dashscope`, `doubao-tts`, `azure-text-to-speech`, `lyria` | Local OpenMontage skill; see each skill's `SKILL.md` |
 | **Screen Capture** | `synthetic-screen-recording` (Remotion TerminalScene demos) | Local OpenMontage skill |
 | **Maintenance** | `provider-model-refresh`, `provider-refresh-oct23` (provider/model refresh procedures) | Local OpenMontage skill |
